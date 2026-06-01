@@ -1,0 +1,69 @@
+2026-06-01 13:33:08 - trading_bot - INFO - CLI order request: symbol=BTCUSDT side=BUY type=MARKET quantity=0.001 price=None stop_price=None
+2026-06-01 13:33:08 - trading_bot - INFO - Binance Futures Testnet client initialized successfully
+2026-06-01 13:33:08 - trading_bot - INFO - OrderManager initialized
+2026-06-01 13:33:08 - trading_bot - INFO - Validating order request: symbol=BTCUSDT side=BUY type=MARKET quantity=0.001
+2026-06-01 13:33:08 - trading_bot - INFO - Placing order: symbol=BTCUSDT side=BUY type=MARKET quantity=0.001 price=None stop_price=None
+2026-06-01 13:33:08 - trading_bot - INFO - Placing MARKET BUY order: 0.001 BTCUSDT @ market
+2026-06-01 13:33:09 - trading_bot - INFO - Order placed successfully. Order ID: 13675449439
+2026-06-01 13:33:09 - trading_bot - INFO - Order placed successfully: order_id=13675449439 status=NEW
+2026-06-01 13:33:50 - trading_bot - INFO - CLI order request: symbol=BTCUSDT side=BUY type=MARKET quantity=0.001 price=None stop_price=None
+2026-06-01 13:33:50 - trading_bot - INFO - Binance Futures Testnet client initialized successfully
+2026-06-01 13:33:50 - trading_bot - INFO - OrderManager initialized
+2026-06-01 13:33:50 - trading_bot - INFO - Validating order request: symbol=BTCUSDT side=BUY type=MARKET quantity=0.001
+2026-06-01 13:33:50 - trading_bot - INFO - Placing order: symbol=BTCUSDT side=BUY type=MARKET quantity=0.001 price=None stop_price=None
+2026-06-01 13:33:50 - trading_bot - INFO - Placing MARKET BUY order: 0.001 BTCUSDT @ market
+2026-06-01 13:33:52 - trading_bot - INFO - Order placed successfully. Order ID: 13675498132
+2026-06-01 13:33:52 - trading_bot - INFO - Order placed successfully: order_id=13675498132 status=NEW
+2026-06-01 13:34:00 - trading_bot - INFO - CLI order request: symbol=BTCUSDT side=SELL type=LIMIT quantity=0.001 price=50000 stop_price=None
+2026-06-01 13:34:00 - trading_bot - INFO - Binance Futures Testnet client initialized successfully
+2026-06-01 13:34:00 - trading_bot - INFO - OrderManager initialized
+2026-06-01 13:34:00 - trading_bot - INFO - Validating order request: symbol=BTCUSDT side=SELL type=LIMIT quantity=0.001
+2026-06-01 13:34:00 - trading_bot - INFO - Placing order: symbol=BTCUSDT side=SELL type=LIMIT quantity=0.001 price=50000.0 stop_price=None
+2026-06-01 13:34:00 - trading_bot - INFO - Placing LIMIT SELL order: 0.001 BTCUSDT @ 50000.0
+2026-06-01 13:34:01 - trading_bot - ERROR - Binance API Error: -4024 - Limit price can't be lower than 69171.78.
+2026-06-01 13:34:01 - trading_bot - ERROR - Order placement failed
+Traceback (most recent call last):
+  File "F:\trading_bot\bot\client.py", line 110, in place_order
+    response = self.client.new_order(**params)
+  File "F:\trading_bot\venv\Lib\site-packages\binance\um_futures\account.py", line 116, in new_order
+    return self.sign_request("POST", url_path, params)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\trading_bot\venv\Lib\site-packages\binance\api.py", line 83, in sign_request
+    return self.send_request(http_method, url_path, payload, special)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\trading_bot\venv\Lib\site-packages\binance\api.py", line 118, in send_request
+    self._handle_exception(response)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "F:\trading_bot\venv\Lib\site-packages\binance\api.py", line 172, in _handle_exception
+    raise ClientError(status_code, err["code"], err["msg"], response.headers)
+binance.error.ClientError: (400, -4024, "Limit price can't be lower than 69171.78.", {'Content-Type': 'application/json', 'Content-Length': '64', 'Connection': 'keep-alive', 'Date': 'Mon, 01 Jun 2026 08:04:01 GMT', 'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS', 'Server': 'Bengine', 'x-mbx-used-weight-1m': '-1', 'x-mbx-order-count-10s': '1', 'x-mbx-order-count-1m': '1', 'x-response-time': '0ms', 'Access-Control-Allow-Origin': '*', 'X-Cache': 'Error from cloudfront', 'Via': '1.1 8b1480a3b3308564f2ea36efaf68320c.cloudfront.net (CloudFront)', 'X-Amz-Cf-Pop': 'CCU50-P2', 'X-Amz-Cf-Id': '7uDgIogmJ1FAJ0JctV-tsKnrf7VIJ6Zv9jm11xp7wubpVglNEv9Y9g=='})
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "F:\trading_bot\bot\orders.py", line 97, in place_order
+    response = self.client.place_order(
+        symbol=validated["symbol"],
+    ...<5 lines>...
+        time_in_force=time_in_force,
+    )
+  File "F:\trading_bot\bot\client.py", line 120, in place_order
+    raise BinanceClientError(error_msg) from e
+bot.client.BinanceClientError: Binance API Error: -4024 - Limit price can't be lower than 69171.78.
+2026-06-01 13:34:01 - trading_bot - ERROR - Binance client error from CLI: Binance API Error: -4024 - Limit price can't be lower than 69171.78.
+2026-06-01 13:34:43 - trading_bot - INFO - CLI order request: symbol=BTCUSDT side=BUY type=LIMIT quantity=0.001 price=65000 stop_price=None
+2026-06-01 13:34:43 - trading_bot - INFO - Binance Futures Testnet client initialized successfully
+2026-06-01 13:34:43 - trading_bot - INFO - OrderManager initialized
+2026-06-01 13:34:43 - trading_bot - INFO - Validating order request: symbol=BTCUSDT side=BUY type=LIMIT quantity=0.001
+2026-06-01 13:34:43 - trading_bot - INFO - Placing order: symbol=BTCUSDT side=BUY type=LIMIT quantity=0.001 price=65000.0 stop_price=None
+2026-06-01 13:34:43 - trading_bot - INFO - Placing LIMIT BUY order: 0.001 BTCUSDT @ 65000.0
+2026-06-01 13:34:44 - trading_bot - INFO - Order placed successfully. Order ID: 13675566563
+2026-06-01 13:34:44 - trading_bot - INFO - Order placed successfully: order_id=13675566563 status=NEW
+2026-06-01 13:35:13 - trading_bot - INFO - CLI order request: symbol=BTCUSDT side=BUY type=LIMIT quantity=0.001 price=65000 stop_price=None
+2026-06-01 13:35:13 - trading_bot - INFO - Binance Futures Testnet client initialized successfully
+2026-06-01 13:35:13 - trading_bot - INFO - OrderManager initialized
+2026-06-01 13:35:13 - trading_bot - INFO - Validating order request: symbol=BTCUSDT side=BUY type=LIMIT quantity=0.001
+2026-06-01 13:35:13 - trading_bot - INFO - Placing order: symbol=BTCUSDT side=BUY type=LIMIT quantity=0.001 price=65000.0 stop_price=None
+2026-06-01 13:35:13 - trading_bot - INFO - Placing LIMIT BUY order: 0.001 BTCUSDT @ 65000.0
+2026-06-01 13:35:14 - trading_bot - INFO - Order placed successfully. Order ID: 13675617836
+2026-06-01 13:35:14 - trading_bot - INFO - Order placed successfully: order_id=13675617836 status=NEW
